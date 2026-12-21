@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para ti, mi bonita</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#4a2b2e;--rose:#b0405a;--gold:#c8922a;--k:1}
+@media(max-width:640px){:root{--k:.55}}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);background:linear-gradient(180deg,#fcf5ea 0%,#f8e8d2 45%,#f3dcc2 100%);overflow-x:hidden}
+main{position:relative;z-index:1}
+section{position:relative;overflow:hidden}
+
+/* Fondo: palabras y personajes */
+#bgwords{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+.bgword{position:absolute;bottom:-60px;font-family:'Great Vibes',cursive;color:rgba(176,64,90,.13);animation:floatBg linear infinite;white-space:nowrap}
+.bgchar{position:absolute;bottom:-140px;opacity:.16;pointer-events:none;user-select:none;animation:floatBg linear infinite}
+@keyframes floatBg{to{transform:translateY(-115vh)}}
+.pop{position:fixed;z-index:50;pointer-events:none;font-family:'Great Vibes',cursive;font-size:1.9rem;color:var(--rose);text-shadow:0 0 10px rgba(255,255,255,.9);animation:popUp 2.2s ease-out forwards}
+@keyframes popUp{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-90px) scale(1.1)}}
+
+/* Flores */
+.flower{position:absolute;pointer-events:none;z-index:0;width:calc(var(--s)*var(--k)*1px);height:calc(var(--s)*var(--k)*1px);left:calc(var(--x)*1% - var(--s)*var(--k)*.5px);top:calc(var(--y)*1% - var(--s)*var(--k)*.5px)}
+.flower svg,.head svg{width:100%;height:100%;display:block;overflow:visible}
+.spin{animation:spin linear infinite}
+.sway{animation:swayHead ease-in-out infinite}
+@keyframes spin{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 360deg))}}
+@keyframes swayHead{0%,100%{transform:rotate(calc(var(--r,0deg) - 7deg))}50%{transform:rotate(calc(var(--r,0deg) + 7deg))}}
+
+/* Portada */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.hero-text{position:relative;z-index:2}
+.hero-text::before{content:"";position:absolute;left:50%;top:50%;width:130%;height:160%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,250,240,.85) 0%,rgba(255,250,240,0) 68%);z-index:-1}
+.kicker{font-style:italic;font-size:clamp(1.2rem,4vw,1.6rem);letter-spacing:2px;color:var(--gold);opacity:0;animation:fadeUp 1.8s ease .3s forwards}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(4.2rem,17vw,11rem);line-height:1.05;color:var(--rose);text-shadow:0 2px 0 rgba(255,255,255,.7),0 8px 30px rgba(176,64,90,.25);opacity:0;animation:fadeUp 2s ease .9s forwards}
+.sub{font-style:italic;font-size:clamp(1.2rem,4vw,1.7rem);margin-top:6px;opacity:0;animation:fadeUp 2s ease 1.8s forwards}
+.scroll{position:absolute;bottom:26px;left:0;width:100%;text-align:center;font-style:italic;letter-spacing:3px;color:var(--gold);z-index:2;opacity:0;animation:fadeUp 2s ease 3s forwards,nudge 2.4s ease-in-out 5s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* Banda */
+.band{overflow:hidden;white-space:nowrap;padding:14px 0;border-top:1px solid rgba(200,146,42,.35);border-bottom:1px solid rgba(200,146,42,.35);background:rgba(255,250,240,.5);position:relative;z-index:2}
+.track{display:inline-block;animation:marquee 40s linear infinite;font-family:'Great Vibes',cursive;font-size:2rem;color:var(--rose)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Secciones y títulos */
+.messages,.songs,.galeria,.cosas,.contador{padding:90px 16px 110px}
+h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,9vw,5rem);text-align:center;color:var(--rose);margin-bottom:50px;position:relative;z-index:2}
+.lead{text-align:center;font-style:italic;font-size:clamp(1.15rem,3.8vw,1.5rem);margin:-30px auto 44px;position:relative;z-index:2}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Mensajes: 2 columnas */
+.list{position:relative;z-index:2;max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{padding:14px 16px;background:rgba(255,252,246,.78);border:1px solid rgba(200,146,42,.38);border-radius:14px;box-shadow:0 8px 22px rgba(120,70,40,.1);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-style:italic;font-size:clamp(.92rem,2.9vw,1.15rem);line-height:1.4}
+.ta{font-family:'Great Vibes',cursive;font-style:normal;font-size:1.25em;color:var(--rose)}
+@media(max-width:560px){.list{gap:9px}.card{padding:10px;font-size:.9rem}}
+
+/* Playlist */
+.playlist{position:relative;z-index:2;text-align:center}
+.btn{display:inline-block;text-decoration:none;color:#fff;font-weight:600;font-size:1.15rem;padding:14px 30px;border-radius:30px;background:linear-gradient(#2aa565,#1c7f4c);box-shadow:0 6px 16px rgba(28,127,76,.35);transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+
+/* Fotos: todas en 2 columnas */
+#fotos{position:relative;z-index:2;max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px 24px}
+.foto{position:relative;padding:8px 8px 12px;background:rgba(255,252,246,.86);border:1px solid rgba(200,146,42,.45);border-radius:14px;box-shadow:0 10px 24px rgba(120,70,40,.14)}
+.foto img{width:100%;display:block;border-radius:10px;cursor:zoom-in;aspect-ratio:3/4;object-fit:cover;background:#f0e2cc;transition:filter .25s ease}
+.foto img:hover{filter:brightness(1.05)}
+.foto h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(1.1rem,3.4vw,1.45rem);color:var(--rose);margin:10px 4px 2px;line-height:1.15}
+.foto p{font-style:italic;font-size:clamp(.9rem,2.7vw,1.05rem);line-height:1.35;padding:0 4px}
+@media(max-width:560px){#fotos{gap:54px 12px}}
+#lightbox{position:fixed;inset:0;z-index:100;background:rgba(40,20,15,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* Marcos con perritos */
+.foto>svg{position:absolute;pointer-events:none;overflow:visible;color:rgba(122,74,60,.8);fill:currentColor}
+.dog{aspect-ratio:100/60}.hd,.paw{aspect-ratio:1}
+.foto>.dog{width:38%}.foto>.hd{width:26%}.foto>.paw{width:11%;opacity:.75}
+.dog.a{right:8%;bottom:calc(100% - 4px)}
+.dog.flip{left:8%;bottom:calc(100% - 4px);transform:scaleX(-1)}
+.hd.a{left:7%;bottom:calc(100% - 10px)}
+.hd.b{right:7%;bottom:calc(100% - 10px)}
+.paw.l1{left:-3%;bottom:-2%;transform:rotate(-25deg)}
+.paw.l2{left:7%;bottom:-5%;transform:rotate(10deg)}
+.paw.r1{right:-3%;top:8%;transform:rotate(25deg)}
+.paw.r2{right:-4%;top:20%;transform:rotate(-10deg)}
+.paw.r3{right:-3%;top:32%;transform:rotate(20deg)}
+.m0{box-shadow:0 10px 24px rgba(120,70,40,.14),0 0 0 5px rgba(255,248,235,.9),0 0 0 6px rgba(200,146,42,.5)}
+.m1{border:3px solid #cf8f9c}
+.m2{outline:2px solid rgba(200,146,42,.6);outline-offset:5px}
+.m3{border:3px double #c8922a}
+
+/* Contador */
+.contador{text-align:center}
+.count{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;max-width:780px;margin:0 auto}
+.cbox{min-width:96px;padding:16px 12px;background:rgba(255,252,246,.86);border:1px solid rgba(200,146,42,.45);border-radius:16px;box-shadow:0 10px 26px rgba(120,70,40,.12)}
+.cbox span{display:block;font-family:'Great Vibes',cursive;font-size:clamp(2.2rem,8vw,3.3rem);color:var(--rose);line-height:1}
+.cbox small{display:block;margin-top:8px;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.cnota{position:relative;z-index:2;margin-top:28px;font-style:italic;font-size:clamp(1.15rem,3.6vw,1.45rem)}
+
+/* Final */
+.footer{min-height:640px;padding:100px 20px 0;text-align:center}
+.foot-text{position:relative;z-index:3}
+.foot-text h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.4rem,13vw,8rem);color:var(--rose);line-height:1.05;text-shadow:0 2px 0 rgba(255,255,255,.7),0 8px 30px rgba(176,64,90,.25)}
+.foot-text p{font-style:italic;font-size:clamp(1.2rem,4vw,1.7rem);margin-top:8px}
+.foot-text .sign{margin-top:22px;font-style:normal;letter-spacing:4px;text-transform:uppercase;font-size:1.05rem;color:var(--gold);font-weight:600}
+.garden{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none}
+.garden::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:70px;background:linear-gradient(to top,rgba(70,110,50,.45),rgba(70,110,50,0))}
+.stemmed{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;animation:swayStem ease-in-out infinite;left:calc(var(--x)*1% - var(--s)*var(--k)*.5px);width:calc(var(--s)*var(--k)*1px)}
+@keyframes swayStem{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.head{width:100%;aspect-ratio:1;position:relative;z-index:2}
+.stem{position:relative;width:calc(6px*var(--k) + 2px);height:calc(var(--h)*var(--k)*1px);margin-top:calc(var(--s)*var(--k)*-.1px);background:linear-gradient(90deg,#2c5427,#66a04a 55%,#2c5427);border-radius:4px}
+.leaf{position:absolute;width:calc(46px*var(--k));height:calc(20px*var(--k));background:linear-gradient(135deg,#78b45a,#2f5a2a)}
+.leaf.r{left:100%;top:32%;border-radius:0 100% 0 100%;transform:rotate(-22deg);transform-origin:left center}
+.leaf.l{right:100%;top:55%;border-radius:100% 0 100% 0;transform:rotate(22deg);transform-origin:right center}
+
+/* Hoja "100 COSAS DE ELLA */
+.btn.rosa{background:var(--rose);box-shadow:0 6px 16px rgba(176,64,90,.35)}
+#cosas{display:none;position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;padding:24px 16px 80px;text-align:center;background:#f4faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cdefs%3E%3Cpath id='h' d='M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z' fill='%23a9d8f5'/%3E%3C/defs%3E%3Cuse href='%23h' x='8' y='8'/%3E%3Cuse href='%23h' x='53' y='53'/%3E%3C/svg%3E")}
+#cosas:target{display:block}
+#cosas h2.title{margin:30px 0}
+#hoja{max-width:640px;margin:0 auto;padding:10px 20px 10px 56px;text-align:left;font-style:italic;font-size:1.2rem;background:#fffdf8;border:1px solid rgba(200,146,42,.4);border-radius:14px}
+#nota{max-width:640px;margin:16px auto 0;padding:20px;white-space:pre-line;font-style:italic;font-weight:600;font-size:1.25rem;background:#fffdf8;border:1px solid rgba(200,146,42,.4);border-radius:14px}
+#hoja li{padding:8px 0;border-bottom:1px solid rgba(176,64,90,.18)}
+</style>
+</head>
+<body>
+<div id="bgwords"></div>
+<main>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">para ti, mi bonita</p>
+      <h1>Te amo mucho</h1>
+      <p class="sub">Un poquito de nuestra historia vivida</p>
+    </div>
+    <div class="scroll">desliza ↓</div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
+  <section class="messages">
+    <h2 class="title">Lo que quiero que sepas</h2>
+    <div class="list" id="list"></div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
+  <section class="songs">
+    <h2 class="title">Canciones para ti</h2>
+    <p class="lead">Estas son las canciones que te dedico y dicen mucho de lo que siento por ti.</p>
+    <div class="playlist reveal">
+      <a class="btn" href="https://open.spotify.com/playlist/16BLD23Uy8D8MOU5CIQF9N?si=RKlvsH94QMOM3rbGCSMxsA&amp;utm_source=copy-link&amp;pi=Acqw2iLWSIajo&amp;sci=spotify%3Acard-config%3A27vI4e3vVUeBdS4dr8shp8" target="_blank" rel="noopener">▶ Escuchar la playlist</a>
+    </div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
+  <section class="galeria">
+    <h2 class="title">Nuestros momentos</h2>
+    <p class="lead">Cada foto es un pedacito de nuestra historia, y todas las guardo conmigo.</p>
+    <div id="fotos"></div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
+  <section class="cosas" id="entrada-cosas">
+    <h2 class="title">100 hermosas cosas de ella </h2>
+    <p class="lead">PORFA NO PERMITAS QUE HAGAN MENOS POR TI ‎🥺.</p>
+    <p class="lead">NI YO, NI NADIE.</p>
+    <div class="playlist reveal"><a class="btn rosa" id="abrir-cosas" href="#cosas">Abrir la hoja ♥</a></div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
+  <section class="contador">
+    <h2 class="title">Cada día contigo</h2>
+    <p class="lead">Desde el 30 de mayo, y sin pensar en dejarte ir.</p>
+    <div class="count" id="count">
+      <div class="cbox"><span id="cmes">0</span><small>meses</small></div>
+      <div class="cbox"><span id="cd">0</span><small>días</small></div>
+      <div class="cbox"><span id="ch">0</span><small>horas</small></div>
+      <div class="cbox"><span id="cm">0</span><small>minutos</small></div>
+      <div class="cbox"><span id="cs">0</span><small>segundos</small></div>
+    </div>
+    <p class="cnota" id="ctot">y sigue sumando...</p>
+    <p class="cnota">"15 de diciembre" ya eramos más que amigos ♥</p>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
+  <section class="footer">
+    <div class="foot-text reveal">
+      <h2>Te amo mucho</h2>
+      <p>hoy, mañana y siempre</p>
+      <p class="sign">Att: tu amor</p>
+    </div>
+    <div class="garden" id="garden"></div>
+  </section>
+
+</main>
+
+<div id="cosas">
+  <a class="btn rosa" href="#entrada-cosas">← Volver</a>
+  <h2 class="title">💙💙💙 ELLA 💙💙💙</h2>
+  <ol id="hoja"></ol>
+  <p id="nota"></p>
+</div>
+
+<div id="lightbox"><img src="" alt=""></div>
+
+<script>
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const seeded=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+
+/* ===== Flores realistas (SVG) ===== */
+function ring(n,off,sa,sb,m,v,path,fill,stroke,vein){
+  let g='';
+  for(let i=0;i<n;i++){
+    const a=((i+off)*360/n+(seeded(i+sa)-.5)*6).toFixed(1);
+    const s=(m+seeded(i+sb)*v).toFixed(2);
+    g+=`<g transform="rotate(${a}) scale(${s})"><path d="${path}" fill="${fill}" stroke="${stroke}" stroke-width=".6"/>${vein}</g>`;
+  }
+  return g;
+}
+function dots(c,k,mx,b,f,fn,op){
+  let g='';
+  for(let i=1;i<=c;i++){
+    const r=Math.sqrt(i)*k; if(r>mx)break;
+    const t=i*2.39996;
+    g+=`<circle cx="${(r*Math.cos(t)).toFixed(2)}" cy="${(r*Math.sin(t)).toFixed(2)}" r="${(b+r*f).toFixed(2)}" fill="${fn(i,r)}"${op?' opacity=".75"':''}/>`;
+  }
+  return g;
+}
+const SP='M0,-20 C14,-40 15,-74 0,-96 C-15,-74 -14,-40 0,-20Z';
+const DP='M0,-16 C9,-28 11,-60 7,-80 Q0,-94 -7,-80 C-11,-60 -9,-28 0,-16Z';
+const vS=e=>`<path d="M0,-28 L0,-${e}" stroke="rgba(110,55,0,.25)" stroke-width=".7"/>`;
+const vD=o=>`<path d="M0,-22 L0,-78" stroke="rgba(150,130,90,${o})" stroke-width=".6"/>`;
+
+const buildSunflower=()=>'<circle cx="3" cy="6" r="100" fill="url(#gShadow)"/>'
+  +ring(22,0,0,40,.92,.14,SP,'url(#gPetalBack)','rgba(110,55,0,.35)',vS(86))
+  +ring(22,.5,90,140,.82,.14,SP,'url(#gPetalFront)','rgba(130,70,0,.3)',vS(88))
+  +'<circle r="40" fill="rgba(60,30,0,.4)"/><circle r="38" fill="url(#gDisc)"/>'
+  +dots(290,2.2,36,.9,.035,(i,r)=>r>29?'#b08a2c':(i%3===0?'#1f1104':'#5a3b10'),1)
+  +'<circle r="38" fill="url(#gShine)"/>';
+
+const buildDaisy=()=>'<circle cx="3" cy="6" r="98" fill="url(#gShadow)"/>'
+  +ring(26,0,7,60,.93,.12,DP,'url(#gDaisyBack)','rgba(120,100,60,.25)',vD(.2))
+  +ring(26,.5,120,170,.84,.12,DP,'url(#gDaisyFront)','rgba(120,100,60,.22)',vD(.18))
+  +'<circle r="22" fill="rgba(90,60,0,.18)"/><circle r="19" fill="url(#gDaisyDisc)"/>'
+  +dots(95,1.9,17.5,.7,.03,i=>i%2?'rgba(150,90,0,.6)':'rgba(255,235,150,.55)',0)
+  +'<circle r="19" fill="url(#gShine)"/>';
+
+/* Definiciones: flores, siluetas de perritos y filtro de contorno */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gPetalBack" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="-20"><stop offset="0" stop-color="#f6c21c"/><stop offset=".55" stop-color="#e8a30c"/><stop offset="1" stop-color="#b86a05"/></linearGradient>
+<linearGradient id="gPetalFront" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="-20"><stop offset="0" stop-color="#ffdc45"/><stop offset=".6" stop-color="#f5b50f"/><stop offset="1" stop-color="#d98a06"/></linearGradient>
+<radialGradient id="gDisc"><stop offset="0" stop-color="#2a1805"/><stop offset=".6" stop-color="#3d2509"/><stop offset=".85" stop-color="#6a4a16"/><stop offset="1" stop-color="#8a6a22"/></radialGradient>
+<radialGradient id="gShine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="rgba(255,240,190,.30)"/><stop offset="1" stop-color="rgba(0,0,0,.22)"/></radialGradient>
+<radialGradient id="gShadow"><stop offset=".55" stop-color="rgba(60,35,5,.28)"/><stop offset="1" stop-color="rgba(60,35,5,0)"/></radialGradient>
+<linearGradient id="gDaisyBack" gradientUnits="userSpaceOnUse" x1="0" y1="-90" x2="0" y2="-16"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3eddb"/><stop offset="1" stop-color="#d9d0b0"/></linearGradient>
+<linearGradient id="gDaisyFront" gradientUnits="userSpaceOnUse" x1="0" y1="-90" x2="0" y2="-16"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#fffdf5"/><stop offset="1" stop-color="#ece4c6"/></linearGradient>
+<radialGradient id="gDaisyDisc"><stop offset="0" stop-color="#ffd84a"/><stop offset=".7" stop-color="#f0b400"/><stop offset="1" stop-color="#b87f00"/></radialGradient>
+<g id="sunflower">${buildSunflower()}</g><g id="daisy">${buildDaisy()}</g>
+<symbol id="paw" viewBox="0 0 100 100"><ellipse cx="50" cy="68" rx="24" ry="20"/><ellipse cx="20" cy="42" rx="9" ry="12" transform="rotate(-20 20 42)"/><ellipse cx="40" cy="24" rx="9" ry="13"/><ellipse cx="60" cy="24" rx="9" ry="13"/><ellipse cx="80" cy="42" rx="9" ry="12" transform="rotate(20 80 42)"/></symbol>
+<symbol id="dogWalk" viewBox="0 0 100 60"><rect x="22" y="20" width="48" height="20" rx="10"/><rect x="26" y="36" width="6" height="22" rx="3"/><rect x="38" y="36" width="6" height="22" rx="3"/><rect x="56" y="36" width="6" height="22" rx="3"/><rect x="64" y="36" width="6" height="22" rx="3"/><ellipse cx="76" cy="16" rx="10" ry="9"/><ellipse cx="88" cy="20" rx="8" ry="5"/><path d="M68,10 C62,14 62,26 69,28 C74,24 74,14 68,10Z"/><path d="M24,24 C14,22 10,14 12,6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="dogHead" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="26" ry="28"/><path d="M26,40 C10,42 6,62 12,82 C22,82 31,68 31,50Z"/><path d="M74,40 C90,42 94,62 88,82 C78,82 69,68 69,50Z"/><circle cx="40" cy="50" r="3.2" fill="#fcf5ea"/><circle cx="60" cy="50" r="3.2" fill="#fcf5ea"/><ellipse cx="50" cy="68" rx="6" ry="4" fill="#fcf5ea"/></symbol>
+<filter id="contorno" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#fff" result="w"/>
+<feMerge result="m"><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+<feColorMatrix in="m" type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0" result="g"/>
+<feConvolveMatrix in="g" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" result="e"/>
+<feComponentTransfer in="e" result="v"><feFuncR type="linear" slope="-4" intercept="1"/><feFuncG type="linear" slope="-4" intercept="1"/><feFuncB type="linear" slope="-4" intercept="1"/></feComponentTransfer>
+<feComponentTransfer in="v"><feFuncR type="linear" slope=".31" intercept=".69"/><feFuncG type="linear" slope=".75" intercept=".25"/><feFuncB type="linear" slope=".65" intercept=".35"/></feComponentTransfer>
+</filter>
+</defs></svg>`);
+
+const flowerSVG=(type,dur,delay,rot)=>`<svg viewBox="-100 -100 200 200" class="${type==='sunflower'?'spin':'sway'}" style="--r:${rot}deg;animation-duration:${dur}s;animation-delay:-${delay}s"><use href="#${type}"/></svg>`;
+const flowerSVGr=type=>flowerSVG(type,type==='sunflower'?rand(110,170):rand(6,10),rand(0,100),Math.round(rand(0,360)));
+
+function decorate(sel,items){
+  const section=document.querySelector(sel);
+  items.forEach(([type,size,x,y])=>{
+    const f=document.createElement('div');
+    f.className='flower';
+    f.style.setProperty('--s',size);f.style.setProperty('--x',x);f.style.setProperty('--y',y);
+    f.innerHTML=flowerSVGr(type);
+    section.prepend(f);
+  });
+}
+decorate('.hero',[['sunflower',340,5,16],['daisy',160,26,7],['sunflower',270,96,22],['daisy',190,82,86],['sunflower',210,9,90],['daisy',120,60,95]]);
+decorate('.messages',[['sunflower',250,98,6],['daisy',170,1,36],['daisy',150,99,60],['sunflower',230,0,90]]);
+decorate('.songs',[['sunflower',260,0,8],['daisy',190,100,30],['daisy',150,2,74],['sunflower',230,98,92]]);
+decorate('.galeria',[['sunflower',240,98,10],['daisy',160,1,40],['daisy',140,99,64],['sunflower',210,0,88]]);
+decorate('.contador',[['sunflower',220,1,12],['daisy',150,99,48],['daisy',130,0,80]]);
+
+/* Jardín con tallos */
+const garden=document.getElementById('garden');
+[['sunflower',150,150,5],['daisy',100,110,16],['sunflower',130,190,27],['daisy',90,130,38],['sunflower',160,170,50],['daisy',110,120,62],['sunflower',140,200,72],['daisy',95,135,83],['sunflower',120,150,92]]
+.forEach(([type,size,h,x])=>{
+  const s=document.createElement('div');
+  s.className='stemmed';
+  s.style.setProperty('--s',size);s.style.setProperty('--h',h);s.style.setProperty('--x',x);
+  s.style.animationDuration=rand(5,8)+'s';
+  s.style.animationDelay=-rand(0,6)+'s';
+  s.innerHTML=`<div class="head">${flowerSVGr(type)}</div><div class="stem"><span class="leaf r"></span><span class="leaf l"></span></div>`;
+  garden.appendChild(s);
+});
+
+/* ===== Mensajes ===== */
+const messages=[
+  'Te amo mucho, más de lo que las palabras alcanzan a decir.',
+  'Eres lo mejor que me ha pasado en la vida, y lo digo con todo el corazón.',
+  'Nunca te voy a fallar. Esa es una promesa que me hago a mí mismo todos los días.',
+  'Contigo aprendí que el amor tranquilo es el que más se siente. Te amo.',
+  'Gracias por quedarte, por entenderme y por hacerme querer ser mejor cada día.',
+  'Si pudiera elegir mil veces, mil veces te elegiría a ti. Te amo mucho.',
+  'Tu sonrisa arregla cualquier mal día. Te amo, mi bonita.',
+  'Quiero cuidarte, respetarte y quererte todos los días de mi vida.',
+  'Contigo todo es más bonito, hasta lo más sencillo. Te amo.',
+  'No hay lugar en el que me sienta más en casa que a tu lado.',
+  'Eres mi paz, mi alegría y mi lugar favorito. Te amo mucho.',
+  'Prometo estar en tus días buenos, y más aún en los difíciles.',
+  'Contigo sé lo que es amar de verdad. Te amo con todo lo que soy.',
+  'Si algún día dudas de lo que significas para mí, vuelve a leer esto: te amo mucho.',
+  'Eres lo mejor que la vida me quiso regalar, y pienso cuidarlo siempre.',
+  'Te amo hoy, te amo mañana, y te voy a seguir amando siempre.'
+];
+const list=document.getElementById('list');
+messages.forEach(t=>{
+  const c=document.createElement('div');
+  c.className='card reveal';
+  c.innerHTML=t.replace(/(te amo mucho|te amo)/gi,'<em class="ta">$1</em>');
+  list.appendChild(c);
+});
+
+/* ===== 100 cosas de ella ===== */
+// Una cosa por línea (la hoja las numera sola)
+const COSAS=`
+1. Lo más importante para ella, son sus perros, en especial Fito
+2. se muy directo y detallista con ella ( no hablo de regalos) 
+3. Dedicale mucho tiempo
+4. Hazla sentir que con tigo esta protegida y que puede ser ella
+5. Ayudala a que su niña interior salga sin temor a nada
+6. Procura estar muy pendiente de ella, le gusta
+7. Ponte en su lugar y trata de entender su punto de vista 
+8. trata de no generarle discusiones, le sienta muy mal
+9. Consientela
+10. Preparale la mejor sopa de pasta con alas
+11. le encanta el gala de coco, los chokies, la alpin de fresa y la torta que venden específicamente en un panadería del barrio en el que creció. 
+12. hazla sentir la mejor en su cumpleaños, le encanta su día. 
+13. No le compres pastel de "barrio", dale un tres leches y mejor si es sólo para ella. 
+14. Habla con ella todo antes que llegue a una discusión. 
+15. No le gusta el chocolate 
+16. le gusta mucho ir a cine
+17. No minimices los Dolores que siente, no minimices nada
+18. No seas un estúpido en sus días, apapachala
+19. Trata de no regalarle flores naturales
+20. Le molesta el machismo
+21. de vez en cuando le gusta tomar un copa de vino
+22. le gusta la pasta, pero llevala al mejor lugar 
+23. llevala a la naturaleza
+24. por nada del mundo le vayas a regalar un animalito "no son mascotas" Son animales de compañia
+25. No la dejes sola, a menos que ella te lo pida ( igual no lo hagas) 
+26. Dale mucho tiempo para que se bañe, le encanta. (No la interrumpas, es su momento) 
+27. se muy paciente con ella
+28. No invadas su espacio al principio, no le gusta el contacto físico, dale tiempo. 
+29. no le gusta hablar por celular (llamadas) 
+30. es muy sensible a pequeños ruidos (No Sorbas, mastica bien) 
+31. no le de gustan las bebidas calientes, mejor a media-baja temperatura
+32. es muy estricta con el orden de su entorno
+33. ayudale a tapar el tarro del antitrasnpirante de los pies, nunca lo hace 🤭
+34. intenta darle todo destapado, o ayudale cuando tenga paquetes 
+35. no la apures, le molesta
+36. no le gusta socializar mucho, su batería social es de poca duración
+37. caminando en la calle, no la dejes del lado por donde pasan los carros; dale la mano
+38. no le digas nada por los horarios en los que come los fines de semana en casa
+39. le gusta mucho STITCH
+40. Por nada del mundo dejes que se moje los pies en la lluvia, se te enferma
+41. los olores a ella le ayudan un montón, como las escénicas o splash muy suaves. 
+42. Le encantan los waffles, (nada con chocolateee)
+43. no le gustan las pelis de terror, mejor series de investigación o medicina. 
+44. no le gusta comer con la luz apagada
+45. Porfa ten a mano DolorsinFem
+46. le gusta ir al gym (allí la conoci) 
+47. No importa que ella diga que puede sola, "puede" Pero ayudala
+48. Su pelo es muy muy importante, además de hermoso
+49. Animala siempre, y más cuando está bajita de nota 
+50. No la impresionas con dinero ni cosas materiales 
+51. llevala a bailar salsa, le gusta
+52. Nunca dejes de hacer cosas a las que la acostumbraste (lindas obvio) 
+53. Le gustan los buzos anchos, más si es un tuyo
+54. Si llegase a pasar algo grave con un animalito de ella, no la dejes sola. 
+55. Le encanta que le rasques la espalda. 
+56. También le gusta que le masajees los pies. 
+57. le gusta mucho el arroz, mejor si es frío, con una taza de chocolate
+58. Dale picos en su carita
+59. No quiere tener hijos
+60. Quiere casarse, si es en otra religión mejor. 
+61. Cargale el bolso cuando estés con ella
+62. Tratala como si ella no pudiera hacer nada, "si, lo hace", pero ella es tu PRINCESA. 
+63. Dile lo linda que se ve todos los dias. 
+64. llevala a comer lechona, elige bien el lugar, (donde den más arroz) 🤭
+65. una de sus debilidades son unos muffins que venden en Dunkin Donuts. 
+66. Es bien caprichosa, cumplele todo lo que puedas. 
+67. Te va a hacer caras por todo
+68. le gusta decir las cosas muy directa, acostumbrate. 
+69. Recuerdale todos los días que la amas
+70. le gusta el color Rosado
+71. su mayor miedo es perder a Fito 🥺, el es su vida, eso lo debes entender. 
+72. le gustan la achiras, pero no de las baratas. 
+73. No le eches hielo a la gaseosa, nunca. 
+74. Le gusta mucho el cine. 
+75. En cine, no le pongas las papitas en el perro, le gusta comerselas aparte, (daselas destapadas)
+76. Por nada del mundo, olvides el 21 de septiembre, día de las flores amarillas, dale así sea una flor dibujada. 
+77. No le gustan las serenatas
+78. le gusta la crema de auyama casera
+79. Para comer, si o si, debes prenderle la luz. 
+80. Por favor, debes estar muy pendiente de su salud, ayudala en lo que puedas. 
+81. Nunca le lleves ensalada de frutas, es un delito
+82. El 30 de Octubre es demasiado importante para ella, tampoco lo olvides. (Nacimiento) 
+83. No le des camarones, es alérgica, mejor nada de comida de mar. 
+84. Debes querer mucho a sus bebés. 
+85. No te deben dar "asco" Los perritos de la calle ayudala a ayudarlos. 
+86. Si la estas empijamando, porfa viste su camisa dentro del short o pantalon. 
+87. Trata de ayudarle a cumplir sus sueños, es de lo primero que deberías saber. 
+88. Por favor ayudala a saber que ropa tiene sin usar
+89. Ayudala a ordenar sus cosas en general, el espacio de ella es importante. 
+90. Le gustan mucho los Jugos de naranja del D1 e Isimo, además del hit de piña. 
+91. Por nada del mundo, has cosas que hagan crecer sus inseguridades. "Yo cometí un error, casi la pierdo"
+92. Debes saber que una de sus pelos favoritas es, "Yo antes de ti"
+`;
+// Texto final, sin numeración
+const NOTA=`IMPORTANTE
+
+* AMALA, AMALA MUCHO, AMALA DEMASIADO, AMALA LO MÁS QUE PUEDAS.
+AMALA CON TODA EL ALMA
+🥺🥺🥺💙💙💙`;
+// OPCIÓN 2: si creas otra página, pega su link aquí, ej: 'https://...'
+const LINK_COSAS='';
+
+COSAS.split('\n').map(l=>l.replace(/\u200e/g,'').replace(/^\s*\d+\s*[.)-]\s*/,'').trim()).filter(Boolean).forEach(l=>{
+  const li=document.createElement('li');
+  li.textContent=l;
+  document.getElementById('hoja').appendChild(li);
+});
+document.getElementById('nota').textContent=NOTA;
+if(LINK_COSAS){
+  const b=document.getElementById('abrir-cosas');
+  b.href=LINK_COSAS;b.target='_blank';b.rel='noopener';
+}
+
+/* Bandas "te amo mucho" */
+const bandText='<span>'+'te amo mucho ✦ '.repeat(12)+'</span>';
+document.querySelectorAll('.track').forEach(t=>{t.innerHTML=bandText+bandText});
+
+/* Palabras flotantes al fondo */
+const bg=document.getElementById('bgwords');
+for(let i=0;i<14;i++){
+  const w=document.createElement('div');
+  w.className='bgword';
+  w.textContent='te amo';
+  w.style.left=rand(0,92)+'%';
+  w.style.fontSize=rand(1.8,3.6)+'rem';
+  const d=rand(20,38);
+  w.style.animationDuration=d+'s';
+  w.style.animationDelay=-rand(0,d)+'s';
+  bg.appendChild(w);
+}
+
+/* Personajes de fondo: grandes y solo contorno */
+const CONTORNO=true; // pon false para verlos normales
+const PERSONAJES=['1CYN_rdv0UF0NTRIEGhsuzR-gOLmsig8a','1mpAzBccEHA9YXU0yxctdj0te22A-Dc-F'];
+PERSONAJES.forEach(id=>{
+  for(let k=0;k<3;k++){
+    const im=document.createElement('img');
+    im.referrerPolicy='no-referrer';
+    im.src='https://drive.google.com/thumbnail?id='+id+'&sz=w600';
+    im.className='bgchar';
+    im.style.left=rand(2,88)+'%';
+    im.style.width=rand(120,190)+'px';
+    im.style.bottom='-260px';
+    if(CONTORNO){im.style.filter='url(#contorno)';im.style.opacity='.45'}
+    const d=rand(26,44);
+    im.style.animationDuration=d+'s';
+    im.style.animationDelay=-rand(0,d)+'s';
+    bg.appendChild(im);
+  }
+});
+
+/* Aparecer al hacer scroll */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== Fotos: todas en 2 columnas. id = ID de Drive, t = título, x = mensaje ===== */
+const FOTOS=[
+  {id:'1-54O-Pil5VrAge0tUW2LfcqDV9srSunW',t:'Nuestra primer foto',x:'Una de nuestras primeras salidas. Yo se que te había quedado mal antes, pero al final fuimos al lugar que me invitaste, y terminó siendo una de las noches más lindas por todooo.'},
+  {id:'1hMJnlQSiZM_qWQwoCQoYyj2Ad2UjuPo0',t:'Una de nuestras primeras fotos en el gimnasio',x:'De las más bonitas que tenemos. Ahí entendí que hasta lo más simple contigo se vuelve un buen recuerdo.'},
+  {id:'1ZamouqRa8j4D1s_0BuuwtWl-m53NeGjn',t:'Tu cumpleaños',x:'Celebrando el día más importante para ti.Y con esa sonrisa tuya que vale absolutamente todo. Verte feliz es de mis cosas favoritas.'},
+  {id:'118S8hHYtAG1YCK5ITE8E-A7cuNSKXmoX',t:'Sallida al parque',x:'Un día de diferente, De esos días en los que se me olvida todo menos tú.'},
+  {id:'1kjOsEPuTIDd9pMgWL3W9b177XiC5trXO',t:'Día de compromiso',x:'Sé que me demoré mucho y que me lo repetías (Lo siento), pero cuando por fin lo hice no dudé ni un segundo. Fue la pregunta más fácil de mi vida, y aquí seguimos.'},
+  {id:'1GkrDGwsrMobLCbEjBeE93MGV8RoGGAlR',t:'Ota en el gym, ¿porque no?',x:'Felices como siempre y disfrutando de nuestro gusto juntos.'},
+  {id:'1Cjzw5GJHpV_xp5MxQtxSPK_SpxfWJohr',t:'Lugares Traqnuilos',x:'De los planes que mas disfrutamos hacer, "eres muy inteligente porque te aprendiste la clave de la habitación".'},
+  {id:'1foKxZ9GhUf0Ci_A7VD6W2l-Oz-sht0O0',t:'La mejor pareja',x:'Un abrazo sincero y con la felicidad intacta, tirando picos'},
+  {id:'1RCFttkAZFYtiZmjyynQmhmVsTbBsc532',t:'Días de sol',x:'Recibiendo el beso que nunca querre que me lo dejes de dar'},
+  {id:'1fMTuc0dnDFga0dsz7aYLSvyyCihvGtBA',t:'Día de campo',x:'La felicidad plasmada en tu carita hermosa, pasando un rato con nucita'},
+  {id:'1zQxITuJ0TZlk09ni5LQSBxSTYuyelKNF',t:'Algo casual',x:'Siempre a tú lado, no me importa en donde estes, ire por ti'},
+  {id:'1tylkmY01nvgGJvS4UrHm4017Kd97S-px',t:'Besitooossss',x:'El mas contento de ese gym, dando celos a los demas'},
+  {id:'1H6OsuG4O_gCaYnpgROPn2a_wJIZQ4Ut7',t:'Mi cumple',x:'Me sentia como niño pequeño, era primera vez que alguien pensaba en mi'},
+  {id:'13OwvvSAfZBPEpQp60AOlnpq3FzO6Lbax',t:'Rescantando',x:'Noche de paseo con los bebés de la casa, hasta que Díos puso a trabajar a uno de sus angelitos para salvar una pequeña vida'},
+  {id:'1kzqMIR3O7d1jA7lEzk4feNGWiGQP7VrR',t:'Disfrutando de todo',x:'Disfrutando un nuevo día, haciendo cualquier plan'},
+  {id:'1k13phDdWN-1BXvOIQEG2DwqhUSshsr7b',t:'La mas hermosa',x:'Verte feliz, me hace feliz, y demostrandote cuanto te amo'},
+  {id:'1xEruznNzO-Pmc5DflBw7s8HHfX9YFOdc',t:'Caritas lindas',x:'Te combinaba mas el bigote que a mi jajaja, con la carita mas tierna que veo día a día'},
+  {id:'19jmN4b83xnGav5V9RKb8vyvc9B0Q9hnQ',t:'Halloween',x:'Un Halloween diferente porque lo compartimos juntos... Lo se amor, lo se, el halloween pasado lo desaproveche '},
+  {id:'1h4ZNDEo-7OqQo3j35-m8xmHBG59IkTEZ',t:'Con los bebés',x:'Cualquier día es lindo para compartir con esos seres tan lindos, amandolos tanto como amo a su cuidadora'},
+  {id:'1hW0iRl3ge_q_DLjb1ltGlinA6NXfdr86',t:'El plan mas sencillo',x:'Un día distinto, desayunito con la princesa y luego llevarla a conectar con la naturaleza'}
+];
+
+/* Marcos con perritos: se alternan 4 estilos */
+const dog=c=>`<svg class="dog ${c}" viewBox="0 0 100 60"><use href="#dogWalk"/></svg>`;
+const paw=c=>`<svg class="paw ${c}" viewBox="0 0 100 100"><use href="#paw"/></svg>`;
+const head=c=>`<svg class="hd ${c}" viewBox="0 0 100 100"><use href="#dogHead"/></svg>`;
+const DEC=[dog('a')+paw('l1')+paw('l2'),head('a'),paw('r1')+paw('r2')+paw('r3'),dog('flip')+head('b')];
+
+const fotosBox=document.getElementById('fotos');
+FOTOS.forEach((f,i)=>{
+  const d=document.createElement('div');
+  d.className='foto reveal m'+(i%4);
+  d.innerHTML=`<img alt="Recuerdo ${i+1}" loading="lazy"><h3>${f.t}</h3><p>${f.x}</p>`+DEC[i%4];
+  fotosBox.appendChild(d);
+  const img=d.querySelector('img');
+  img.referrerPolicy='no-referrer';
+  img.src='https://drive.google.com/thumbnail?id='+f.id+'&sz=w1000';
+  img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#f0e2cc"/><text x="300" y="400" font-family="Georgia" font-size="28" fill="#b0405a" text-anchor="middle">Foto no disponible</text></svg>')};
+  img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('on')});
+  io.observe(d);
+});
+
+/* Fotos: abrir en grande */
+const lb=document.getElementById('lightbox');
+const lbImg=lb.querySelector('img');
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ===== Contador de tiempo juntos ===== */
+const INICIO=new Date(2026,4,30,0,0,0); // 30 de mayo de 2026 (los meses van de 0 a 11)
+const cMes=document.getElementById('cmes'),cd=document.getElementById('cd');
+const ch=document.getElementById('ch'),cm=document.getElementById('cm');
+const cs=document.getElementById('cs'),ctot=document.getElementById('ctot');
+const dos=n=>String(n).padStart(2,'0');
+const desde=m=>{ // si el mes no tiene día 30 (febrero), usa su último día
+  const y=INICIO.getFullYear(),mo=INICIO.getMonth()+m;
+  return new Date(y,mo,Math.min(INICIO.getDate(),new Date(y,mo+1,0).getDate()));
+};
+
+function tick(){
+  const ahora=new Date();
+  if(ahora<INICIO)return;
+  let meses=(ahora.getFullYear()-INICIO.getFullYear())*12+(ahora.getMonth()-INICIO.getMonth());
+  if(desde(meses)>ahora)meses--;
+  let resto=ahora-desde(meses);
+  const dias=Math.floor(resto/86400000);resto-=dias*86400000;
+  const horas=Math.floor(resto/3600000);resto-=horas*3600000;
+  const mins=Math.floor(resto/60000);resto-=mins*60000;
+  const segs=Math.floor(resto/1000);
+  cMes.textContent=meses;cd.textContent=dias;
+  ch.textContent=dos(horas);cm.textContent=dos(mins);cs.textContent=dos(segs);
+  ctot.textContent='son '+Math.floor((ahora-INICIO)/86400000)+' días de amor, y sigue sumando...';
+}
+tick();
+setInterval(tick,1000);
+
+/* Un "te amo" aparece donde toque */
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('a')||e.target.closest('.foto'))return;
+  const p=document.createElement('div');
+  p.className='pop';
+  p.textContent='te amo';
+  p.style.left=e.clientX+'px';
+  p.style.top=(e.clientY-20)+'px';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),2200);
+});
+</script>
+</body>
+</html>
