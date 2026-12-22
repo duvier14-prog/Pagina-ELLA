@@ -47,7 +47,7 @@ section{position:relative;overflow:hidden}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* Secciones y títulos */
-.messages,.songs,.galeria,.cosas,.contador{padding:90px 16px 110px}
+.messages,.songs,.galeria,.importante,.cosas,.contador{padding:90px 16px 110px}
 h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,9vw,5rem);text-align:center;color:var(--rose);margin-bottom:50px;position:relative;z-index:2}
 .lead{text-align:center;font-style:italic;font-size:clamp(1.15rem,3.8vw,1.5rem);margin:-30px auto 44px;position:relative;z-index:2}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.2s ease,transform 1.2s ease}
@@ -93,6 +93,13 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
 .m1{border:3px solid #cf8f9c}
 .m2{outline:2px solid rgba(200,146,42,.6);outline-offset:5px}
 .m3{border:3px double #c8922a}
+
+/* Collage: lo más importante para ella */
+#colage{position:relative;z-index:2;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0}
+.pic{width:calc(var(--w)*1px);margin:-6px;padding:5px;background:#fffdf8;border-radius:6px;box-shadow:0 8px 18px rgba(120,70,40,.22);transform:rotate(var(--rot,0deg));transition:transform .3s ease,opacity 1.2s ease}
+.pic img{width:100%;display:block;border-radius:3px;cursor:zoom-in;object-fit:cover;background:#f0e2cc}
+.pic:hover{transform:rotate(0deg) scale(1.12);z-index:5}
+@media(max-width:640px){.pic{width:calc(var(--w)*.66px);margin:-4px}}
 
 /* Contador */
 .contador{text-align:center}
@@ -168,9 +175,16 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
 
   <div class="band"><div class="track"></div></div>
 
+  <section class="importante">
+    <h2 class="title">Lo más importante para ella</h2>
+    <div id="colage"></div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
   <section class="cosas" id="entrada-cosas">
     <h2 class="title">100 hermosas cosas de ella </h2>
-    <p class="lead">PORFA NO PERMITAS QUE HAGAN MENOS POR TI ‎🥺.</p>
+    <p class="lead">PORFA NO PERMITAS QUE HAGAN MENOS POR TI 🥺.</p>
     <p class="lead">NI YO, NI NADIE.</p>
     <div class="playlist reveal"><a class="btn rosa" id="abrir-cosas" href="#cosas">Abrir la hoja ♥</a></div>
   </section>
@@ -296,6 +310,7 @@ decorate('.hero',[['sunflower',340,5,16],['daisy',160,26,7],['sunflower',270,96,
 decorate('.messages',[['sunflower',250,98,6],['daisy',170,1,36],['daisy',150,99,60],['sunflower',230,0,90]]);
 decorate('.songs',[['sunflower',260,0,8],['daisy',190,100,30],['daisy',150,2,74],['sunflower',230,98,92]]);
 decorate('.galeria',[['sunflower',240,98,10],['daisy',160,1,40],['daisy',140,99,64],['sunflower',210,0,88]]);
+decorate('.importante',[['sunflower',230,1,10],['daisy',150,99,38],['daisy',130,0,76],['sunflower',210,99,92]]);
 decorate('.contador',[['sunflower',220,1,12],['daisy',150,99,48],['daisy',130,0,80]]);
 
 /* Jardín con tallos */
@@ -440,10 +455,12 @@ const COSAS=`
 97. Que sepas que las frases coloquiales de fortalecimiento, a ella le estresan, solo necesita que la escuches y entiendas
 98. Si puedes, ve a terapia de pareja, no necesariamente porque estén mal
 99. Apóyala en todo, cuando digo en todo es todo, si pelea con alguien debes estar con ella
-100.💙Porfa no la dejes sola, nunca, no hablo de estar físicamente siempre, por algo la elegiste, es lo mejor que te va a pasar en la vida💙
+100. Ayudale a hacer los pasteles de cumple años para sus bebés
 `;
 // Texto final, sin numeración
 const NOTA=`IMPORTANTE
+
+💙No la dejes sola, nunca, no hablo de estar físicamente siempre, por algo la elegiste, es lo mejor que te va a pasar en la vida💙
 
 * AMALA, AMALA MUCHO, AMALA DEMASIADO, AMALA LO MÁS QUE PUEDAS.
 AMALA CON TODA EL ALMA
@@ -556,6 +573,40 @@ const lbImg=lb.querySelector('img');
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
+/* ===== Collage: lo más importante para ella (IDs de Drive) ===== */
+const COLAGE=[
+  '1AsemoB-FyLozlM3W5R9goKjkP320krjI',
+  '12Apbc3nwmYLVLnjWASOI8qJEVs9K_lHn',
+  '1m4Fi5hIPCNYdKtk7Q7qzpJSEe-rwGemz',
+  '1be6iQwrfIb_0MD_6YmpFebAKA0kUxpQq',
+  '10mUkxeuraU-pmcVDfKqh6D92lBoOmXBX',
+  '1ixDi7lGVAzRgPHgLrAvoAo1plgiRKjkC',
+  '1lQ4GBxfzTxJ8IKoaTq0ExkLKALasCjlV',
+  '19pKD7uKXw7SWYHgZ6VDE6GQbUtSIZ55e',
+  '1_ij-qLsTJmm4qseKWpDl9bpfLC',
+  '1I85mLgZ9m7OZdxc0nbx8JHnBxXid12IM',
+  '1pU6mwXCSda7-HECIKPqawy4Abifwd_ke'
+];
+const ANCHOS=[150,120,135,165,125,145,115,155,130,140,120];  // ancho de cada foto (px)
+const GIROS=[-5,4,-3,6,-6,3,-4,5,-2,6,-5];                   // inclinación (grados)
+const RATIOS=['4/5','1/1','3/4','4/5','1/1','3/4','1/1','4/5','3/4','1/1','4/5'];
+const colage=document.getElementById('colage');
+COLAGE.forEach((id,i)=>{
+  const p=document.createElement('div');
+  p.className='pic reveal';
+  p.style.setProperty('--w',ANCHOS[i%ANCHOS.length]);
+  p.style.setProperty('--rot',GIROS[i%GIROS.length]+'deg');
+  p.innerHTML='<img alt="Lo más importante '+(i+1)+'" loading="lazy">';
+  colage.appendChild(p);
+  const img=p.querySelector('img');
+  img.style.aspectRatio=RATIOS[i%RATIOS.length];
+  img.referrerPolicy='no-referrer';
+  img.src='https://drive.google.com/thumbnail?id='+id+'&sz=w600';
+  img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="#f0e2cc"/><text x="150" y="155" font-family="Georgia" font-size="20" fill="#b0405a" text-anchor="middle">Foto no disponible</text></svg>')};
+  img.addEventListener('click',()=>{lbImg.src='https://drive.google.com/thumbnail?id='+id+'&sz=w1000';lb.classList.add('on')});
+  io.observe(p);
+});
+
 /* ===== Contador de tiempo juntos ===== */
 const INICIO=new Date(2026,4,30,0,0,0); // 30 de mayo de 2026 (los meses van de 0 a 11)
 const cMes=document.getElementById('cmes'),cd=document.getElementById('cd');
@@ -586,7 +637,7 @@ setInterval(tick,1000);
 
 /* Un "te amo" aparece donde toque */
 document.addEventListener('pointerdown',e=>{
-  if(e.target.closest('a')||e.target.closest('.foto'))return;
+  if(e.target.closest('a')||e.target.closest('.foto')||e.target.closest('.pic'))return;
   const p=document.createElement('div');
   p.className='pop';
   p.textContent='te amo';
