@@ -144,7 +144,7 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
   <div class="band"><div class="track"></div></div>
 
   <section class="messages">
-    <h2 class="title">Lo que quiero que sepas</h2>
+    <h2 class="title">Quiero que sepas que ...</h2>
     <div class="list" id="list"></div>
   </section>
 
@@ -162,7 +162,7 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
 
   <section class="galeria">
     <h2 class="title">Nuestros momentos</h2>
-    <p class="lead">Cada foto es un pedacito de nuestra historia, y todas las guardo conmigo.</p>
+    <p class="lead">Cada foto es un pedacito de nuestra historia.</p>
     <div id="fotos"></div>
   </section>
 
@@ -313,21 +313,21 @@ const garden=document.getElementById('garden');
 
 /* ===== Mensajes ===== */
 const messages=[
-  'Te amo mucho, más de lo que las palabras alcanzan a decir.',
-  'Eres lo mejor que me ha pasado en la vida, y lo digo con todo el corazón.',
-  'Nunca te voy a fallar. Esa es una promesa que me hago a mí mismo todos los días.',
+  'Te amo mucho, más de lo que mis palabras alcanzan a decir.',
+  'Eres lo mejor que me ha pasado en la vida, y lo digo enserio, con todo el corazón.',
+  'No te voy a fallar. Esa es una promesa que me hago a mí mismo todos los días.',
   'Contigo aprendí que el amor tranquilo es el que más se siente. Te amo.',
-  'Gracias por quedarte, por entenderme y por hacerme querer ser mejor cada día.',
+  'Gracias por aun quedarte, por entenderme y por hacerme querer ser mejor cada día.',
   'Si pudiera elegir mil veces, mil veces te elegiría a ti. Te amo mucho.',
   'Tu sonrisa arregla cualquier mal día. Te amo, mi bonita.',
-  'Quiero cuidarte, respetarte y quererte todos los días de mi vida.',
+  'Quiero cuidarte, respetarte y quererte por siempre',
   'Contigo todo es más bonito, hasta lo más sencillo. Te amo.',
   'No hay lugar en el que me sienta más en casa que a tu lado.',
   'Eres mi paz, mi alegría y mi lugar favorito. Te amo mucho.',
   'Prometo estar en tus días buenos, y más aún en los difíciles.',
   'Contigo sé lo que es amar de verdad. Te amo con todo lo que soy.',
-  'Si algún día dudas de lo que significas para mí, vuelve a leer esto: te amo mucho.',
-  'Eres lo mejor que la vida me quiso regalar, y pienso cuidarlo siempre.',
+  'Si algún día dudas de lo que significas para mí, vuelve a ver todo esto: te amo mucho.',
+  'Eres lo mejor que Dios me quiso regalar, y pienso cuidarlo siempre.',
   'Te amo hoy, te amo mañana, y te voy a seguir amando siempre.'
 ];
 const list=document.getElementById('list');
@@ -433,6 +433,14 @@ const COSAS=`
 90. Le gustan mucho los Jugos de naranja del D1 e Isimo, además del hit de piña. 
 91. Por nada del mundo, has cosas que hagan crecer sus inseguridades. "Yo cometí un error, casi la pierdo"
 92. Debes saber que una de sus pelos favoritas es, "Yo antes de ti"
+93. 
+94. 
+95. 
+96. 
+97. 
+98. 
+99. 
+100. 💙 💙
 `;
 // Texto final, sin numeración
 const NOTA=`IMPORTANTE
@@ -455,7 +463,7 @@ if(LINK_COSAS){
 }
 
 /* Bandas "te amo mucho" */
-const bandText='<span>'+'te amo mucho ✦ '.repeat(12)+'</span>';
+const bandText='<span>'+'te amo mucho, por siempreee 💙✦ '.repeat(12)+'</span>';
 document.querySelectorAll('.track').forEach(t=>{t.innerHTML=bandText+bandText});
 
 /* Palabras flotantes al fondo */
