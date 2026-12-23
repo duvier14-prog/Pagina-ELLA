@@ -47,7 +47,7 @@ section{position:relative;overflow:hidden}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* Secciones y títulos */
-.messages,.songs,.galeria,.importante,.cosas,.contador{padding:90px 16px 110px}
+.messages,.songs,.galeria,.importante,.cosas,.contador,.carta{padding:90px 16px 110px}
 h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,9vw,5rem);text-align:center;color:var(--rose);margin-bottom:50px;position:relative;z-index:2}
 .lead{text-align:center;font-style:italic;font-size:clamp(1.15rem,3.8vw,1.5rem);margin:-30px auto 44px;position:relative;z-index:2}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.2s ease,transform 1.2s ease}
@@ -94,20 +94,33 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
 .m2{outline:2px solid rgba(200,146,42,.6);outline-offset:5px}
 .m3{border:3px double #c8922a}
 
-/* Collage: lo más importante para ella (la foto destacada va en el centro) */
+/* Collage: lo más importante para ella (la foto destacada va sola en el centro) */
 #colage{position:relative;z-index:2;max-width:760px;margin:0 auto}
 .fila{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
-.fila.medio{flex-wrap:nowrap}
+.fila.centro{margin:14px 0}
 .pic{width:calc(var(--w)*1px);margin:-6px;padding:5px;background:#fffdf8;border-radius:6px;box-shadow:0 8px 18px rgba(120,70,40,.22);transform:rotate(var(--rot,0deg));transition:transform .3s ease,opacity 1.2s ease}
+.pic.reveal.in{transform:rotate(var(--rot,0deg))}
 .pic img{width:100%;display:block;border-radius:3px;cursor:zoom-in;object-fit:cover;background:#f0e2cc}
-.pic:hover{transform:rotate(0deg) scale(1.12);z-index:5}
-.pic.destacada{padding:8px;z-index:3;box-shadow:0 14px 30px rgba(120,70,40,.35),0 0 0 3px rgba(200,146,42,.55)}
-.pic.destacada:hover{transform:rotate(0deg) scale(1.06)}
+.pic.reveal.in:hover{transform:rotate(0deg) scale(1.12);z-index:5}
+.pic.destacada{padding:9px;z-index:3;box-shadow:0 16px 36px rgba(120,70,40,.38),0 0 0 3px rgba(200,146,42,.6)}
+.pic.destacada.reveal.in:hover{transform:rotate(0deg) scale(1.05)}
 @media(max-width:640px){
   .pic{width:calc(var(--w)*.66px);margin:-4px}
-  .fila.medio .pic{width:calc(var(--w)*.46px)}
-  .fila.medio .pic.destacada{width:calc(var(--w)*.55px);padding:5px}
+  .pic.destacada{width:calc(var(--w)*.62px);padding:6px}
 }
+
+/* Carta */
+.carta .papel{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:34px 30px;background:rgba(255,252,246,.92);border:1px solid rgba(200,146,42,.45);border-radius:16px;box-shadow:0 14px 34px rgba(120,70,40,.18);font-style:italic;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.65;text-align:left}
+.carta .papel p+p{margin-top:1em}
+.carta .papel .cierre{font-family:'Great Vibes',cursive;font-style:normal;font-size:1.7em;color:var(--rose);text-align:center;line-height:1.3;margin-top:1.1em}
+@media(max-width:560px){.carta .papel{padding:22px 18px}}
+
+/* Música */
+#musica-btn{position:fixed;right:14px;bottom:14px;z-index:70;width:52px;height:52px;border:0;border-radius:50%;cursor:pointer;background:var(--rose);color:#fff;font-size:1.5rem;box-shadow:0 6px 16px rgba(176,64,90,.45)}
+#musica-panel{position:fixed;right:14px;bottom:76px;z-index:70;width:min(300px,calc(100vw - 28px));padding:8px;background:#fffdf8;border:1px solid rgba(200,146,42,.5);border-radius:14px;box-shadow:0 10px 26px rgba(120,70,40,.25);display:none}
+#musica-panel.on{display:block}
+#musica-panel p{font-style:italic;font-size:.95rem;text-align:center;margin-bottom:6px}
+#musica-panel iframe{width:100%;border:0;border-radius:10px;display:block}
 
 /* Contador */
 .contador{text-align:center}
@@ -215,6 +228,18 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
 
   <div class="band"><div class="track"></div></div>
 
+  <section class="carta">
+    <h2 class="title">Una carta para ti</h2>
+    <div class="papel reveal">
+      <p>Hay tantas cosas que quisiera decirte, que no sé cómo expresarme, pero sin duda sé que mereces todo lo bonito del mundo. Recuerdo cuando nos conocimos, "que tú me coqueteaste en el gym 🤭🤭", y que el destino, sin saber, hizo que conociera a una personita que me iba a cambiar la vida, que la iba a iluminar con amor y cariño. No tengo cómo agradecerte por hacer de mí una mejor persona y un mejor hombre. Quiero que siempre tengas presente que eres lo más hermoso que Diosito puso en mi camino. Soy un hombre tan afortunado por tener una mujer tan espectacular, sin saber qué fue lo que hice para que me eligieras entre muchos. Te amo tanto como no lo imaginas, amo tus ojitos hermosos, tu carita linda, esa sonrisa hermosa y ese corazón tan puro.</p>
+      <p>Quiero también que me perdones por todo lo malo, por las discusiones y demás. Sé que no todo es bonito, el camino ha sido cortico pero hemos vivido muchas cosas, y sí, aún nos falta por vivir muchísimas más. Quiero que sepas que mi intención nunca ha sido ni será hacerte sentir mal o hacerte daño. Eres mi niña chiquita, esa niña que quiero cuidar como lo más preciado que tengo en mis manos, con esa delicadeza que ella misma merece, y así lo haré.</p>
+      <p>Y agradezco a Dios por permitirme seguir compartiendo nuestras vidas juntos. Estas fechas, aunque no sean tan especiales para ti, me llenan de alegría por poder compartir un pedacito de ellas contigo.</p>
+      <p class="cierre">Amor, te amo, hoy, mañana y siempre.<br>Nunca lo olvides, porfa.</p>
+    </div>
+  </section>
+
+  <div class="band"><div class="track"></div></div>
+
   <section class="footer">
     <div class="foot-text reveal">
       <h2>Te amo mucho</h2>
@@ -232,6 +257,9 @@ h2.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8re
   <ol id="hoja"></ol>
   <p id="nota"></p>
 </div>
+
+<button id="musica-btn" aria-label="Música">♪</button>
+<div id="musica-panel"><p>Nuestra canción 💙</p></div>
 
 <div id="lightbox"><img src="" alt=""></div>
 
@@ -319,6 +347,7 @@ decorate('.messages',[['sunflower',250,98,6],['daisy',170,1,36],['daisy',150,99,
 decorate('.songs',[['sunflower',260,0,8],['daisy',190,100,30],['daisy',150,2,74],['sunflower',230,98,92]]);
 decorate('.galeria',[['sunflower',240,98,10],['daisy',160,1,40],['daisy',140,99,64],['sunflower',210,0,88]]);
 decorate('.importante',[['sunflower',230,1,10],['daisy',150,99,38],['daisy',130,0,76],['sunflower',210,99,92]]);
+decorate('.carta',[['sunflower',210,0,10],['daisy',140,100,50],['sunflower',190,100,90]]);
 decorate('.contador',[['sunflower',220,1,12],['daisy',150,99,48],['daisy',130,0,80]]);
 
 /* Jardín con tallos */
@@ -536,17 +565,17 @@ const FOTOS=[
   {id:'1-54O-Pil5VrAge0tUW2LfcqDV9srSunW',t:'Nuestra primer foto',x:'Una de nuestras primeras salidas. Yo se que te había quedado mal antes, pero al final fuimos al lugar que me invitaste, y terminó siendo una de las noches más lindas por todooo.'},
   {id:'1hMJnlQSiZM_qWQwoCQoYyj2Ad2UjuPo0',t:'Una de nuestras primeras fotos en el gimnasio',x:'De las más bonitas que tenemos. Ahí entendí que hasta lo más simple contigo se vuelve un buen recuerdo.'},
   {id:'1ZamouqRa8j4D1s_0BuuwtWl-m53NeGjn',t:'Tu cumpleaños',x:'Celebrando el día más importante para ti.Y con esa sonrisa tuya que vale absolutamente todo. Verte feliz es de mis cosas favoritas.'},
-  {id:'118S8hHYtAG1YCK5ITE8E-A7cuNSKXmoX',t:'Sallida al parque',x:'Un día de diferente, De esos días en los que se me olvida todo menos tú.'},
+  {id:'118S8hHYtAG1YCK5ITE8E-A7cuNSKXmoX',t:'Salida al parque',x:'Un día de diferente, De esos días en los que se me olvida todo menos tú.'},
   {id:'1kjOsEPuTIDd9pMgWL3W9b177XiC5trXO',t:'Día de compromiso',x:'Sé que me demoré mucho y que me lo repetías (Lo siento), pero cuando por fin lo hice no dudé ni un segundo. Fue la pregunta más fácil de mi vida, y aquí seguimos.'},
   {id:'1GkrDGwsrMobLCbEjBeE93MGV8RoGGAlR',t:'Otra en el gym, ¿porque no?',x:'Felices como siempre y disfrutando de nuestro gusto juntos.'},
-  {id:'1Cjzw5GJHpV_xp5MxQtxSPK_SpxfWJohr',t:'Lugares Traqnuilos',x:'De los planes que mas disfrutamos hacer, "eres muy inteligente porque te aprendiste la clave de la habitación".'},
+  {id:'1Cjzw5GJHpV_xp5MxQtxSPK_SpxfWJohr',t:'Lugares Tranquilos',x:'De los planes que mas disfrutamos hacer, "eres muy inteligente porque te aprendiste la clave de la habitación".'},
   {id:'1foKxZ9GhUf0Ci_A7VD6W2l-Oz-sht0O0',t:'La mejor pareja',x:'Un abrazo sincero y con la felicidad intacta, tirando picos'},
   {id:'1RCFttkAZFYtiZmjyynQmhmVsTbBsc532',t:'Días de sol',x:'Recibiendo el beso que nunca querre que me lo dejes de dar'},
   {id:'1fMTuc0dnDFga0dsz7aYLSvyyCihvGtBA',t:'Día de campo',x:'La felicidad plasmada en tu carita hermosa, pasando un rato con nucita'},
   {id:'1zQxITuJ0TZlk09ni5LQSBxSTYuyelKNF',t:'Algo casual',x:'Siempre a tú lado, no me importa en donde estes, ire por ti'},
   {id:'1tylkmY01nvgGJvS4UrHm4017Kd97S-px',t:'Besitooossss',x:'El mas contento de ese gym, dando celos a los demas'},
   {id:'1H6OsuG4O_gCaYnpgROPn2a_wJIZQ4Ut7',t:'Mi cumple',x:'Me sentia como niño pequeño, era primera vez que alguien pensaba en mi'},
-  {id:'13OwvvSAfZBPEpQp60AOlnpq3FzO6Lbax',t:'Rescantando',x:'Noche de paseo con los bebés de la casa, hasta que Díos puso a trabajar a uno de sus angelitos para salvar una pequeña vida'},
+  {id:'13OwvvSAfZBPEpQp60AOlnpq3FzO6Lbax',t:'Rescatando',x:'Noche de paseo con los bebés de la casa, hasta que Díos puso a trabajar a uno de sus angelitos para salvar una pequeña vida'},
   {id:'1kzqMIR3O7d1jA7lEzk4feNGWiGQP7VrR',t:'Disfrutando de todo',x:'Disfrutando un nuevo día, haciendo cualquier plan'},
   {id:'1k13phDdWN-1BXvOIQEG2DwqhUSshsr7b',t:'La mas hermosa',x:'Verte feliz, me hace feliz, y demostrandote cuanto te amo'},
   {id:'1xEruznNzO-Pmc5DflBw7s8HHfX9YFOdc',t:'Caritas lindas',x:'Te combinaba mas el bigote que a mi jajaja, con la carita mas tierna que veo día a día'},
@@ -619,18 +648,30 @@ function pic(id,destino,w,rot,ratio,destacada){
   img.addEventListener('click',()=>{lbImg.src='https://drive.google.com/thumbnail?id='+id+'&sz=w1000';lb.classList.add('on')});
   io.observe(p);
 }
-// Filas: arriba | izquierda + CENTRO + derecha | abajo
-const lado=Math.min(2,Math.floor(OTRAS.length/2));
-const arriba=Math.ceil((OTRAS.length-lado*2)/2);
-const f1=fila(''),f2=fila('medio'),f3=fila('');
-let centroPuesto=false;
-const poneCentro=()=>{if(!centroPuesto){centroPuesto=true;pic(FEATURED,f2,ANCHO_CENTRO,-2,'4/5',true)}};
+// Filas: arriba | CENTRO (la foto destacada, sola) | abajo
+const arriba=Math.ceil(OTRAS.length/2);
+const f1=fila(''),f2=fila('centro'),f3=fila('');
 OTRAS.forEach((id,i)=>{
-  if(i===arriba+lado)poneCentro();
-  const destino=i<arriba?f1:(i<arriba+lado*2?f2:f3);
-  pic(id,destino,ANCHOS[i%ANCHOS.length],GIROS[i%GIROS.length],RATIOS[i%RATIOS.length],false);
+  if(i===arriba)pic(FEATURED,f2,ANCHO_CENTRO,-2,'4/5',true);
+  pic(id,i<arriba?f1:f3,ANCHOS[i%ANCHOS.length],GIROS[i%GIROS.length],RATIOS[i%RATIOS.length],false);
 });
-poneCentro();
+
+/* ===== Música (botón ♪ abajo a la derecha) ===== */
+const CANCION_SPOTIFY='';        // opcional: pega aquí el link de la canción en Spotify
+const CANCION_YOUTUBE='2vlj-5qmJw0'; // ID del video de YouTube (se usa si no hay link de Spotify)
+const mBtn=document.getElementById('musica-btn'),mPanel=document.getElementById('musica-panel');
+let mCargado=false;
+mBtn.addEventListener('click',()=>{
+  mPanel.classList.toggle('on');
+  if(mCargado)return;
+  mCargado=true;
+  const t=CANCION_SPOTIFY.match(/track\/([A-Za-z0-9]+)/);
+  const f=document.createElement('iframe');
+  f.allow='autoplay; encrypted-media';
+  if(t){f.src='https://open.spotify.com/embed/track/'+t[1]+'?utm_source=generator';f.height='152'}
+  else{f.src='https://www.youtube.com/embed/'+CANCION_YOUTUBE+'?autoplay=1&loop=1&playlist='+CANCION_YOUTUBE+'&rel=0';f.height='170'}
+  mPanel.appendChild(f);
+});
 
 /* ===== Contador de tiempo juntos ===== */
 const INICIO=new Date(2026,4,30,0,0,0); // 30 de mayo de 2026 (los meses van de 0 a 11)
@@ -662,7 +703,7 @@ setInterval(tick,1000);
 
 /* Un "te amo" aparece donde toque */
 document.addEventListener('pointerdown',e=>{
-  if(e.target.closest('a')||e.target.closest('.foto')||e.target.closest('.pic'))return;
+  if(e.target.closest('a')||e.target.closest('.foto')||e.target.closest('.pic')||e.target.closest('#musica-btn')||e.target.closest('#musica-panel'))return;
   const p=document.createElement('div');
   p.className='pop';
   p.textContent='te amo';
